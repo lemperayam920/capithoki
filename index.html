@@ -1,0 +1,524 @@
+
+<!--
+██╗  ██╗███╗   ██╗ ██████╗
+██║  ██║████╗  ██║██╔════╝
+███████║██╔██╗ ██║██║  ███╗
+██╔══██║██║╚██╗██║██║   ██║
+██║  ██║██║ ╚████║╚██████╔╝
+╚═╝  ╚═╝╚═╝  ╚═══╝ ╚═════╝
+-->
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mesin Capit Berhadiah!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="https://cdn-icons-png.flaticon.com/512/4244/4244703.png" type="image/png">
+<style>
+  :root{
+    --bg-deep: #170b26;
+    --bg-deep2: #0e0619;
+    --cabinet-red: #c81e3a;
+    --cabinet-red-dark: #7a0f22;
+    --gold: #ffc93c;
+    --gold-dark: #c9931a;
+    --neon-cyan: #29e6d6;
+    --cream: #fdf3d9;
+    --glass: rgba(255,255,255,0.06);
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html,body{
+    background: radial-gradient(circle at 50% 0%, #2a1440 0%, var(--bg-deep) 45%, var(--bg-deep2) 100%);
+    color: var(--cream);
+    font-family: 'Poppins', sans-serif;
+    min-height:100vh;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  .display{ font-family:'Baloo 2', sans-serif; }
+
+  /* ===== Ambient bulbs strip ===== */
+  .bulbs{
+    display:flex; justify-content:center; gap:14px; padding:18px 10px 0;
+    flex-wrap:wrap;
+  }
+  .bulb{
+    width:10px; height:10px; border-radius:50%;
+    background: var(--gold);
+    box-shadow: 0 0 8px 2px var(--gold), 0 0 2px #fff;
+    animation: twinkle 1.6s ease-in-out infinite;
+  }
+  .bulb:nth-child(odd){ animation-delay: .4s; background:var(--neon-cyan); box-shadow:0 0 8px 2px var(--neon-cyan), 0 0 2px #fff;}
+  @keyframes twinkle{ 0%,100%{opacity:1; transform:scale(1);} 50%{opacity:.35; transform:scale(.8);} }
+
+  /* ===== Header ===== */
+  header{ text-align:center; padding: 22px 16px 8px; }
+  .eyebrow{
+    letter-spacing:.35em; font-size:11px; color:var(--neon-cyan);
+    text-transform:uppercase; font-weight:600;
+  }
+  h1{
+    font-size: clamp(34px, 7vw, 64px);
+    line-height:1.02;
+    margin-top:8px;
+    color:var(--gold);
+    text-shadow: 0 0 18px rgba(255,201,60,.55), 0 4px 0 var(--cabinet-red-dark);
+    letter-spacing:.01em;
+  }
+  header p{
+    max-width:520px; margin:14px auto 0; color:#e8d9c9; font-size:15px; line-height:1.6;
+  }
+
+  /* ===== Stage / 3D perspective ===== */
+  .stage{
+    perspective: 1400px;
+    display:flex; justify-content:center;
+    padding: 40px 16px 10px;
+  }
+  .cabinet{
+    position:relative;
+    width: min(92vw, 420px);
+    height: 480px;
+    transform-style: preserve-3d;
+    transform: rotateX(6deg);
+    animation: floaty 6s ease-in-out infinite;
+  }
+  @keyframes floaty{ 0%,100%{ transform: rotateX(6deg) translateY(0);} 50%{ transform: rotateX(6deg) translateY(-8px);} }
+
+  .marquee{
+    position:absolute; top:-38px; left:50%; transform:translateX(-50%) translateZ(40px);
+    background: linear-gradient(180deg, var(--gold), var(--gold-dark));
+    color:#3a1400; font-family:'Baloo 2'; font-weight:800; font-size:15px;
+    padding:8px 22px; border-radius:10px 10px 4px 4px;
+    box-shadow: 0 6px 0 #7a5b0f, 0 10px 18px rgba(0,0,0,.45);
+    letter-spacing:.04em; white-space:nowrap;
+  }
+
+  /* cabinet faces */
+  .face{ position:absolute; inset:0; }
+  .front{
+    background: linear-gradient(180deg, var(--cabinet-red) 0%, var(--cabinet-red-dark) 100%);
+    border-radius: 18px;
+    transform: translateZ(70px);
+    box-shadow: inset 0 0 0 3px rgba(255,255,255,.08);
+  }
+  .side{
+    width:70px; height:100%;
+    background: linear-gradient(180deg, #8f1226, #56081a);
+    position:absolute; top:0;
+  }
+  .side.left{ left:-35px; transform: rotateY(90deg) translateZ(35px); border-radius:14px; }
+  .side.right{ right:-35px; transform: rotateY(-90deg) translateZ(35px); border-radius:14px; }
+  .top{
+    position:absolute; top:0; left:0; right:0; height:70px;
+    background: linear-gradient(180deg, #e63756, #c81e3a);
+    transform: rotateX(90deg) translateZ(35px);
+    border-radius:18px 18px 0 0;
+  }
+
+  .glass-window{
+    position:absolute; top:78px; left:22px; right:22px; bottom:142px;
+    background: linear-gradient(160deg, rgba(140,220,255,.14), rgba(20,10,40,.55) 60%);
+    border: 3px solid rgba(255,255,255,.18);
+    border-radius: 10px;
+    transform: translateZ(74px);
+    overflow:hidden;
+    box-shadow: inset 0 0 40px rgba(0,0,0,.6), inset 0 0 0 1px rgba(255,255,255,.05);
+  }
+  .glass-shine{
+    position:absolute; top:0; left:-30%; width:40%; height:100%;
+    background: linear-gradient(100deg, transparent, rgba(255,255,255,.18), transparent);
+    transform: skewX(-18deg);
+  }
+
+  /* rail + claw */
+  .rail{
+    position:absolute; top:14px; left:8px; right:8px; height:6px;
+    background: linear-gradient(180deg,#fff8d8,#c9a334);
+    border-radius:4px; z-index:5;
+  }
+  .claw-rig{
+    position:absolute; top:14px; left:50%;
+    width:2px; z-index:6;
+    transform: translateX(-50%);
+    transition: left .5s cubic-bezier(.4,0,.2,1);
+  }
+  .cable{
+    width:2px; background: repeating-linear-gradient(180deg,#ccc,#ccc 4px, #888 4px, #888 8px);
+    margin:0 auto;
+    transition: height .5s cubic-bezier(.4,0,.2,1);
+  }
+  .claw-head{
+    position:relative; width:46px; margin-left:-23px;
+  }
+  .claw-hub{
+    width:22px; height:16px; margin:0 auto;
+    background: linear-gradient(180deg,#f4d35e,#b8860b);
+    border-radius:4px 4px 2px 2px;
+    box-shadow: 0 2px 4px rgba(0,0,0,.4);
+  }
+  .prong{
+    position:absolute; top:14px; width:6px; height:26px;
+    background: linear-gradient(180deg,#ffe27a,#a8760b);
+    border-radius: 2px;
+    transform-origin: top center;
+    transition: transform .35s ease;
+  }
+  .prong.l{ left:6px; transform: rotate(-18deg); }
+  .prong.r{ right:6px; transform: rotate(18deg); }
+  .prong.m{ left:50%; margin-left:-3px; transform: rotate(0deg); }
+  .claw-rig.grabbing .prong.l{ transform: rotate(6deg); }
+  .claw-rig.grabbing .prong.r{ transform: rotate(-6deg); }
+  .claw-rig.grabbing .prong.m{ transform: rotate(0) scaleY(.9); }
+
+  /* coins pile */
+  .coin-pile{
+    position:absolute; bottom:8px; left:0; right:0;
+    display:flex; flex-wrap:wrap; justify-content:center; gap:8px;
+    padding: 0 8px;
+  }
+  .coin{
+    width:46px; height:46px; border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2'; font-weight:700; font-size:8.5px; text-align:center;
+    color:#5a3d00;
+    background: radial-gradient(circle at 32% 28%, #fff6d0, #ffd75e 45%, #c99a1f 90%);
+    box-shadow: 0 3px 0 #8a680f, 0 4px 8px rgba(0,0,0,.4), inset 0 0 0 2px rgba(255,255,255,.35);
+    transform: rotate(var(--r,0deg));
+    animation: settle .5s ease-out;
+  }
+  .coin.gold{
+    background: radial-gradient(circle at 32% 28%, #fff9e0, #ffcf3a 40%, #a86e0a 92%);
+    box-shadow: 0 3px 0 #6b4906, 0 0 14px 2px rgba(255,201,60,.7), inset 0 0 0 2px rgba(255,255,255,.4);
+    color:#4a2c00;
+  }
+  @keyframes settle{ from{ transform: translateY(-30px) rotate(0); opacity:0;} to{ transform: translateY(0) rotate(var(--r,0deg)); opacity:1;} }
+
+  .coin span{ padding:2px; line-height:1.1; }
+
+  .cabinet-base{
+    position:absolute; bottom:0; left:16px; right:16px; height:128px;
+    background: linear-gradient(180deg, #a5162e, #6b0c1e);
+    transform: translateZ(72px);
+    border-radius: 0 0 10px 10px;
+    box-shadow: inset 0 4px 10px rgba(0,0,0,.4);
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 0 18px;
+  }
+  .panel-inset{
+    background: rgba(0,0,0,.22);
+    border-radius: 14px;
+    box-shadow: inset 0 3px 8px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.06);
+    padding: 12px;
+    display:flex; align-items:center; gap:10px;
+  }
+
+  /* ===== Controls ===== */
+  .dpad{
+    display:flex; align-items:center; gap:10px;
+  }
+  .btn3d{
+    -webkit-tap-highlight-color: transparent;
+    border:none; cursor:pointer;
+    font-family:'Baloo 2'; font-weight:700; letter-spacing:.02em;
+    color:#fff; font-size:12px;
+    width:42px; height:42px;
+    border-radius: 50%;
+    background: linear-gradient(180deg, #2fd8c9, var(--neon-cyan) 55%, #0fa89b);
+    box-shadow: 0 5px 0 #0a7d73, 0 7px 12px rgba(0,0,0,.4);
+    transform: translateY(0);
+    transition: transform .08s ease, box-shadow .08s ease;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .btn3d:active, .btn3d.pressed{
+    transform: translateY(4px);
+    box-shadow: 0 1px 0 #0a7d73, 0 2px 4px rgba(0,0,0,.4);
+  }
+  .btn3d.capit{
+    width:58px; height:58px;
+    background: linear-gradient(180deg, #ffd866, var(--gold) 55%, var(--gold-dark));
+    box-shadow: 0 6px 0 #8a6510, 0 8px 14px rgba(0,0,0,.4);
+    color:#4a2c00;
+    font-size:11px;
+  }
+  .btn3d.capit:active, .btn3d.capit.pressed{
+    box-shadow: 0 1px 0 #8a6510, 0 2px 4px rgba(0,0,0,.4);
+  }
+  .btn3d:disabled{ opacity:.4; cursor:not-allowed; }
+
+  .hint{
+    text-align:center; font-size:12.5px; color:#b9a8d9; padding-bottom:36px;
+  }
+
+  /* ===== Popup ===== */
+  .overlay{
+    position:fixed; inset:0; background: rgba(8,3,18,.78);
+    display:none; align-items:center; justify-content:center;
+    z-index:50; padding:20px;
+    backdrop-filter: blur(3px);
+  }
+  .overlay.show{ display:flex; animation: fadeIn .25s ease; }
+  @keyframes fadeIn{ from{opacity:0;} to{opacity:1;} }
+
+  .popup{
+    perspective: 900px;
+  }
+  .popup-card{
+    width: min(90vw, 360px);
+    background: linear-gradient(180deg, #2a1440, #17081f);
+    border: 2px solid var(--gold);
+    border-radius: 22px;
+    padding: 30px 26px 26px;
+    text-align:center;
+    box-shadow: 0 0 0 6px rgba(255,201,60,.12), 0 20px 60px rgba(0,0,0,.6);
+    transform: rotateY(0deg) scale(.85);
+    animation: popIn .45s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+  @keyframes popIn{ to{ transform: rotateY(0deg) scale(1); } }
+
+  .won-coin{
+    width:110px; height:110px; margin:0 auto 18px;
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    background: radial-gradient(circle at 32% 28%, #fff9e0, #ffcf3a 42%, #a86e0a 95%);
+    box-shadow: 0 6px 0 #6b4906, 0 0 30px 6px rgba(255,201,60,.6), inset 0 0 0 4px rgba(255,255,255,.35);
+    animation: spinCoin 1s ease-out;
+  }
+  @keyframes spinCoin{ from{ transform: rotateY(0);} to{ transform: rotateY(720deg);} }
+  .won-coin .ic{ font-size:44px; }
+
+  .popup-card h3{
+    font-family:'Baloo 2'; color:var(--gold); font-size:19px; margin-bottom:6px; letter-spacing:.02em;
+  }
+  .popup-card .prize-name{
+    font-family:'Baloo 2'; color:#fff; font-size:26px; margin: 6px 0 14px;
+    text-shadow: 0 0 12px rgba(255,201,60,.5);
+  }
+  .popup-card p.instr{
+    font-size:13px; color:#e8d9c9; line-height:1.6; margin-bottom:22px;
+  }
+  .claim-btn{
+    display:inline-block; width:100%;
+    font-family:'Baloo 2'; font-weight:700; font-size:16px;
+    color:#3a1400; text-decoration:none;
+    background: linear-gradient(180deg, #ffe27a, var(--gold) 60%, var(--gold-dark));
+    padding:14px 0; border-radius:14px;
+    box-shadow: 0 6px 0 #8a6510, 0 10px 16px rgba(0,0,0,.4);
+    transition: transform .08s ease, box-shadow .08s ease;
+  }
+  .claim-btn:active{ transform: translateY(5px); box-shadow: 0 1px 0 #8a6510; }
+  .close-x{
+    position:absolute; top:14px; right:18px; background:none; border:none;
+    color:#cbb8e6; font-size:20px; cursor:pointer;
+  }
+  .popup-card{ position:relative; }
+
+  footer{
+    text-align:center; padding: 10px 16px 40px; color:#8574a3; font-size:11.5px;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:.001s !important; transition-duration:.001s !important; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="bulbs">
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+    <div class="bulb"></div><div class="bulb"></div><div class="bulb"></div>
+  </div>
+
+  <header>
+    <div class="eyebrow">Setiap capitan pasti dapat</div>
+    <h1 class="display">MESIN CAPIT HOKI</h1>
+    <p>Gerakkan capit ke kiri atau kanan, tekan tombol <B>AMBIL</B>, dan bawa pulang koin hadiahmu. Setiap capitan dijamin dapat!</p>
+  </header>
+
+  <div class="stage">
+    <div class="cabinet" id="cabinet">
+      <div class="face top"></div>
+      <div class="face side left"></div>
+      <div class="face side right"></div>
+      <div class="face front"></div>
+
+      <div class="glass-window" id="glassWindow">
+        <div class="glass-shine"></div>
+        <div class="rail"></div>
+        <div class="claw-rig" id="clawRig">
+          <div class="cable" id="cable" style="height:20px;"></div>
+          <div class="claw-head">
+            <div class="claw-hub"></div>
+            <div class="prong l"></div>
+            <div class="prong m"></div>
+            <div class="prong r"></div>
+          </div>
+        </div>
+        <div class="coin-pile" id="coinPile"></div>
+      </div>
+
+      <div class="cabinet-base">
+        <div class="panel-inset">
+          <div class="dpad">
+            <button class="btn3d" id="btnLeft" aria-label="Gerak kiri">◀</button>
+            <button class="btn3d" id="btnRight" aria-label="Gerak kanan">▶</button>
+          </div>
+        </div>
+        <div class="panel-inset">
+          <button class="btn3d capit" id="btnCapit">AMBIL!</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <p class="hint" id="hintText">Geser capit ke posisi koin incaranmu, lalu tekan CAPIT. Kesempatanmu hanya sekali!</p>
+
+  <div class="overlay" id="overlay">
+    <div class="popup">
+      <div class="popup-card">
+        <button class="close-x" id="closeX" aria-label="Tutup">✕</button>
+        <div class="won-coin"><span class="ic" id="wonIcon">✉️</span></div>
+        <h3 class="display">SELAMAT ANDA MENDAPATKAN</h3>
+        <div class="prize-name display" id="wonPrize">AMPLOP</div>
+        <p class="instr">Silahkan difoto hasilnya dan kirim ke admin untuk klaim hadiahmu.</p>
+        <a href="#" target="_blank" rel="noopener" class="claim-btn" id="claimBtn">KLAIM SEKARANG</a>
+      </div>
+    </div>
+  </div>
+
+<script>
+  // ====== KONFIGURASI ======
+  // Ganti URL ini ke link tujuan klaim (WA admin / form / dsb)
+  const CLAIM_URL = "https://wa.me/6281234567890";
+
+  const PRIZES = [
+    { name: "20.000",  icon: "💵", weight: 2  },
+    { name: "25.000",  icon: "💵", weight: 2  },
+    { name: "50.000",  icon: "💵", weight: 1  },
+    { name: "75.000",  icon: "💵", weight: 3  },
+    { name: "100.000", icon: "💵", weight: 3  },
+    { name: "150.000",  icon: "💵", weight: 3  },
+    { name: "200.000", icon: "💵", weight: 3  },
+    { name: "250.000", icon: "💵", weight: 83 }, // peluang jauh paling besar
+  ];
+
+  document.getElementById('claimBtn').href = CLAIM_URL;
+
+  // ====== Render tumpukan koin di dalam mesin ======
+  const coinPile = document.getElementById('coinPile');
+  function renderPile(){
+    coinPile.innerHTML = '';
+    const shuffled = [...PRIZES, ...PRIZES].sort(()=>Math.random()-0.5).slice(0,14);
+    shuffled.forEach(p=>{
+      const c = document.createElement('div');
+      c.className = 'coin' + (p.name==='AMPLOP' ? ' gold' : '');
+      c.style.setProperty('--r', (Math.random()*40-20)+'deg');
+      c.innerHTML = `<span>${p.icon}<br>${p.name}</span>`;
+      coinPile.appendChild(c);
+    });
+  }
+  renderPile();
+
+  // ====== Gerak capit kiri/kanan ======
+  const clawRig = document.getElementById('clawRig');
+  const glassWindow = document.getElementById('glassWindow');
+  const btnLeft = document.getElementById('btnLeft');
+  const btnRight = document.getElementById('btnRight');
+  const btnCapit = document.getElementById('btnCapit');
+  const cable = document.getElementById('cable');
+
+  let posPercent = 50; // posisi horizontal claw dalam % lebar window
+  let busy = false;
+  let hasPlayed = false; // hanya boleh capit sekali
+
+  function applyPos(){
+    clawRig.style.left = posPercent + '%';
+  }
+  applyPos();
+
+  function moveClaw(dir){
+    if(busy || hasPlayed) return;
+    posPercent = Math.max(10, Math.min(90, posPercent + dir*12));
+    applyPos();
+  }
+  btnLeft.addEventListener('click', ()=> moveClaw(-1));
+  btnRight.addEventListener('click', ()=> moveClaw(1));
+
+  // ====== Pilih hadiah dengan bobot (AMPLOP lebih besar) ======
+  function pickPrize(){
+    const total = PRIZES.reduce((s,p)=>s+p.weight, 0);
+    let r = Math.random()*total;
+    for(const p of PRIZES){
+      if(r < p.weight) return p;
+      r -= p.weight;
+    }
+    return PRIZES[PRIZES.length-1];
+  }
+
+  // ====== Animasi capit turun -> capit -> naik -> menang ======
+  function setPressed(btn, on){ btn.classList.toggle('pressed', on); }
+
+  btnCapit.addEventListener('click', ()=>{
+    if(busy || hasPlayed) return;
+    busy = true;
+    hasPlayed = true;
+    [btnLeft, btnRight, btnCapit].forEach(b=>b.disabled = true);
+    setPressed(btnCapit, true);
+    document.getElementById('hintText').textContent = 'Capit sedang turun...';
+
+    const winHeight = glassWindow.clientHeight;
+    const downHeight = winHeight - 60;
+
+    // turun
+    cable.style.height = downHeight + 'px';
+
+    setTimeout(()=>{
+      // capit menutup
+      clawRig.classList.add('grabbing');
+      document.getElementById('hintText').textContent = 'Menjepit koin...';
+
+      setTimeout(()=>{
+        // naik bawa koin
+        cable.style.height = '20px';
+        document.getElementById('hintText').textContent = 'Mengangkat hasil...';
+
+        setTimeout(()=>{
+          clawRig.classList.remove('grabbing');
+          setPressed(btnCapit, false);
+          // tombol tetap terkunci karena kesempatan sudah dipakai
+          busy = false;
+          document.getElementById('hintText').textContent = 'Kesempatanmu sudah digunakan. Terima kasih sudah bermain!';
+          renderPile();
+          showWinPopup(pickPrize());
+        }, 650);
+      }, 500);
+    }, 600);
+  });
+
+  // ====== Popup menang ======
+  const overlay = document.getElementById('overlay');
+  const wonIcon = document.getElementById('wonIcon');
+  const wonPrize = document.getElementById('wonPrize');
+
+  function showWinPopup(prize){
+    wonIcon.textContent = prize.icon;
+    wonPrize.textContent = prize.name;
+    overlay.classList.add('show');
+  }
+  document.getElementById('closeX').addEventListener('click', ()=> overlay.classList.remove('show'));
+  overlay.addEventListener('click', (e)=>{ if(e.target === overlay) overlay.classList.remove('show'); });
+
+  // subtle cabinet tilt on mouse move (desktop only)
+  const cabinet = document.getElementById('cabinet');
+  document.addEventListener('mousemove', (e)=>{
+    if(window.innerWidth < 768) return;
+    const x = (e.clientX / window.innerWidth - 0.5) * 6;
+    const y = (e.clientY / window.innerHeight - 0.5) * 4;
+    cabinet.style.transform = `rotateX(${6-y}deg) rotateY(${x}deg)`;
+  });
+</script>
+</body>
+</html>
